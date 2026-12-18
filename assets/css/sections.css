@@ -289,6 +289,61 @@
 .mug.is-refilling { animation: slurp .5s ease; }
 @keyframes slurp { 30% { transform: rotate(25deg) scale(1.2); } 60% { transform: rotate(-15deg); } }
 
+/* ---------- Garage ---------- */
+.garage__sub { margin: -.8rem 0 1.5rem; }
+.garage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.ride { overflow: hidden; display: flex; flex-direction: column; }
+.ride__art, .ride__img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border-bottom: 3px solid var(--line);
+}
+.ride__art {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 197, 61, .22) 46px 50px),
+    radial-gradient(circle at 50% 55%, #2a2a2a, #0b0b0b 70%);
+}
+.ride__art::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1.4px, transparent 1.5px); background-size: 9px 9px;
+}
+/* Drawn bike art: mountain range + engine size, no borrowed imagery. */
+.ride__peaks {
+  position: absolute; inset: auto 0 0 0; height: 58%; z-index: 1;
+  background: linear-gradient(#3a3a44, #15151b);
+  clip-path: polygon(0 100%, 0 62%, 14% 30%, 24% 52%, 38% 8%, 52% 46%, 63% 26%, 78% 58%, 90% 22%, 100% 48%, 100% 100%);
+}
+.ride__peaks::before { /* snow caps */
+  content: ""; position: absolute; inset: 0; background: #e9e6dc;
+  clip-path: polygon(33% 18%, 38% 8%, 43% 20%, 40.5% 17%, 38% 22%, 35.5% 17%, 86% 30%, 90% 22%, 94% 32%, 92% 29%, 90% 34%, 88% 29%);
+}
+.ride__peaks--back {
+  height: 72%; z-index: 0; opacity: .55;
+  background: linear-gradient(#2a2a33, #111);
+  clip-path: polygon(0 100%, 0 40%, 20% 12%, 33% 38%, 47% 0, 60% 30%, 72% 10%, 86% 36%, 100% 14%, 100% 100%);
+}
+.ride__peaks--back::before { display: none; }
+.ride__cc {
+  position: relative; z-index: 2;
+  font-family: var(--font-display); font-size: clamp(5.5rem, 13vw, 9rem); line-height: 1; letter-spacing: .04em;
+  color: var(--gold); -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #000, 10px 10px 0 var(--red);
+  transform: rotate(-4deg) translateY(-6%);
+  animation: rev 2.4s ease-in-out infinite;
+}
+@keyframes rev { 0%, 100% { translate: 0 0; } 45% { translate: -3px 1px; } 50% { translate: 3px -1px; } 55% { translate: -2px 0; } }
+.ride__sfx { position: absolute; z-index: 1; right: 1rem; top: .8rem; font-size: clamp(1.8rem, 4vw, 2.6rem); transform: rotate(8deg); }
+.ride__body { padding: 1.2rem 1.3rem 1.4rem; }
+.ride__type { display: block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ride h4 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: .04em; margin: .3rem 0 0; }
+.ride__trim {
+  display: inline-block; margin: .45rem 0 .7rem; padding: .1rem .55rem;
+  font-weight: 700; font-size: .85rem; border: 2px solid #000; box-shadow: 2px 2px 0 #000;
+}
+.ride--bike .ride__trim { background: #111; color: var(--gold); }
+.ride--car .ride__trim { background: #1e88e5; color: #fff; }
+.ride p { margin: 0; font-size: .95rem; }
+
 /* ---------- Assemble ---------- */
 .assemble {
   text-align: center; overflow: hidden;
@@ -320,5 +375,5 @@
   .strip__panel--wide, .strip__panel--tbc { grid-column: auto; }
   .cards { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
   .card { min-height: 320px; }
-  .missions, .quests, .facts { grid-template-columns: 1fr; }
+  .missions, .quests, .facts, .garage { grid-template-columns: 1fr; }
 }
