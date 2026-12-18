@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="8" width="56" height="48" rx="4" fill="#000"/>
+  <rect x="2" y="6" width="56" height="48" rx="4" fill="#ec1d24" stroke="#000" stroke-width="3"/>
+  <text x="30" y="43" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="32" fill="#fff" transform="skewX(-8) translate(6 0)">RU</text>
+</svg>

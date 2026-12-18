@@ -1,150 +1,509 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Ranjeet Portfolio</title>
-		<link rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
-		<link rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css"
-		integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc=" crossorigin="anonymous" />
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranjeet Upadhyay · The Integrator</title>
+  <meta name="description" content="Ranjeet Upadhyay — backend engineer in Bengaluru. Makes order systems handle things they were never built for, then keeps them standing on the busiest day of the year.">
+  <meta name="theme-color" content="#0c0c12">
+  <meta property="og:title" content="Ranjeet Upadhyay · The Integrator">
+  <meta property="og:description" content="Backend engineer. Kafka whisperer. Peak-day guardian. Coffee nerd. A comic-book portfolio with playable backend puzzles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ranzeet.github.io/">
+  <meta property="og:image" content="https://ranzeet.github.io/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <script>
+    // Apply saved theme before first paint to avoid a flash.
+    (function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-		<!-- Update these with your own fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,900|Source+Sans
-		+Pro:300,900&display=swap" rel="stylesheet">
+  <!-- ===== Intro: flipping panels, then the title card (once per session) ===== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__flips"></div>
+    <div class="intro__card"><span>RANZEET</span></div>
+    <button class="intro__skip" type="button">Skip intro ⏭</button>
+  </div>
 
-		<link rel="stylesheet" href="css/style.css">
+  <header class="site-header">
+    <a href="#top" class="logo" aria-label="Ranjeet Upadhyay, back to top"><span>RU</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#origin">Origin</a></li>
+        <li><a class="nav__link" href="#powers">Powers</a></li>
+        <li><a class="nav__link" href="#missions">Missions</a></li>
+        <li><a class="nav__link" href="#lab">The Lab</a></li>
+        <li><a class="nav__link" href="#secret">Secret ID</a></li>
+        <li><a class="nav__link" href="#assemble">Assemble</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-open-terminal aria-label="Open terminal" title="Terminal (press `)">&gt;_</button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">🌙</button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </header>
 
-	</head>
-	<body>
-		<header>
-			<!--        <div class="logo">
-	   <img src="img/logo.png" alt=""/>
-	   </div> -->
-	   <button class="nav-toggle" aria-label="toggle navigation">
-		   <span class="hamburger"></span>
-	   </button>
-	   <nav class="nav">
-		   <ul class="nav__list">
-			   <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
-			   <li class="nav__item"><a href="#services" class="nav__link">My Services</a></li>
-			   <li class="nav__item"><a href="#about" class="nav__link">About Me</a></li>
-			   <li class="nav__item"><a href="#work" class="nav__link">My Work</a></li>
-		   </ul>
-	   </nav>
-		</header>
+  <main id="main">
+    <!-- ===== Cover / hero ===== -->
+    <section class="hero" id="top">
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <div class="cover-strip">
+            <span>Issue #09</span><span>Bengaluru</span><span class="cover-strip__price">₹0 · Free</span>
+          </div>
+          <h1 class="hero__name">
+            <span class="hero__first">Ranjeet</span>
+            <span class="hero__last">Upadhyay</span>
+          </h1>
+          <p class="hero__alias">a.k.a. <strong>The Integrator</strong></p>
+          <p class="hero__tagline">
+            Backend engineer who makes big order systems handle things they were never built for —
+            then keeps them standing on the busiest day of the year.
+          </p>
+          <p class="hero__counter">
+            <span class="hero__days" id="days-in-tech">3,200+</span> days in tech
+            <span class="hero__counter-sub">since Feb 2018 · and counting</span>
+          </p>
+          <div class="hero__cta">
+            <a class="btn" href="#origin">Read the origin ↓</a>
+            <button class="btn btn--ghost" type="button" data-open-terminal>Open terminal &gt;_</button>
+          </div>
+        </div>
 
-		<!--        Introduction        -->
-		<section class="intro" id="home">
-			<h1 class="section__title section__title--intro">
-				Hi, I am <strong>Ranjeet Upadhyay</strong>
-			</h1>
-			<p class="section__subtitle section__subtitle--intro">
-			    <span class="text-slider-items">SDE I Junglee Games,Backend Developer,Competitive Programmer,Motivator,Learner</span>
-			    <span class="cursor">&nbsp;</span><span class="text-slider"></span>
-            </p>
-			<img class="intro__img" src="img/ranjeet-main.jpg" alt="a picture of Ranjeet smiling"/>
-		</section>
+        <div class="hero__art">
+          <div class="cover-art panel">
+            <div class="cover-art__burst" aria-hidden="true"></div>
+            <img src="assets/img/hero-comic.jpg" alt="Comic-style illustration of Ranjeet in a black blazer" width="500" height="705" fetchpriority="high">
+            <span class="sticker sticker--1" aria-hidden="true">JAVA</span>
+            <span class="sticker sticker--2" aria-hidden="true">KAFKA</span>
+            <span class="sticker sticker--3" aria-hidden="true">☕ FUELED</span>
+          </div>
+          <p class="bubble hero__bubble">No sycophancy.<br>Just shipping.</p>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>JAVA 21</span><span>★</span><span>SPRING BOOT</span><span>★</span><span>APACHE KAFKA</span><span>★</span><span>MICROSERVICES</span><span>★</span><span>KUBERNETES</span><span>★</span><span>PAYMENTS</span><span>★</span><span>OBSERVABILITY</span><span>★</span><span>AI AGENTS</span><span>★</span>
+          <span>JAVA 21</span><span>★</span><span>SPRING BOOT</span><span>★</span><span>APACHE KAFKA</span><span>★</span><span>MICROSERVICES</span><span>★</span><span>KUBERNETES</span><span>★</span><span>PAYMENTS</span><span>★</span><span>OBSERVABILITY</span><span>★</span><span>AI AGENTS</span><span>★</span>
+        </div>
+      </div>
+    </section>
 
+    <!-- ===== Origin story ===== -->
+    <section class="section" id="origin">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 1</span>
+          <h2 class="section-title">Origin Story</h2>
+          <p class="section-sub">No radioactive spider. Just algorithms, a lot of Java, and a habit of saying yes to the problems nobody had solved yet.</p>
+        </div>
 
-		<!--        My Services        -->
-		<section class="my-services" id="services">
-			<h2 class="section__title section__title--services">What I do</h2>
-			<div class="services">
-				<div class="service">
-					<h3>Software Development</h3>
-					<p>I generally work in backend technologies in Java tech stack but always open to learn new technologies, either backend or frontend</p>
-				</div>
+        <ol class="strip">
+          <li class="strip__panel panel reveal">
+            <span class="strip__year">2017</span>
+            <p class="caption">Every hero starts somewhere…</p>
+            <h3>The Academy</h3>
+            <p>B.Tech in Computer Science (CGPA 8.51). Summer research intern at <strong>IIT Kharagpur</strong>, teaching software to summarise research papers.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">ZAP!</span>
+          </li>
+          <li class="strip__panel panel reveal">
+            <span class="strip__year">2018</span>
+            <p class="caption">Low-level training begins.</p>
+            <h3>Wipro</h3>
+            <p>Project Engineer. Built tools that read and write device registers over the I2C bus, an Android log analyser, and a Spring Boot service reporting engineering stats.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">BZZT!</span>
+          </li>
+          <li class="strip__panel panel reveal">
+            <span class="strip__year">2019</span>
+            <p class="caption">Meanwhile, in the world of fantasy cricket…</p>
+            <h3>Junglee Games</h3>
+            <p>Backend engineer. Built the engine that suggests fantasy teams to <strong>7M+ players</strong>, plus live scores, player stats, and graph-based fraud detection with Neo4j.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">HOWZAT!</span>
+          </li>
+          <li class="strip__panel panel reveal">
+            <span class="strip__year">2020</span>
+            <p class="caption">Lights. Camera. Cloud.</p>
+            <h3>BookMyShow</h3>
+            <p>Led the move of the loyalty membership platform to <strong>AWS</strong> and redesigned its backend.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">SHOWTIME!</span>
+          </li>
+          <li class="strip__panel strip__panel--wide panel reveal">
+            <span class="strip__year">2021</span>
+            <p class="caption">Enter the big leagues.</p>
+            <h3>Walmart Global Tech</h3>
+            <p>Joined order management — the system every online order passes through between checkout and delivery. Kafka integrations, cloud data migrations, and his first big mission: pharmacy orders that wait for a pharmacist.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">KA-CHING!</span>
+          </li>
+          <li class="strip__panel strip__panel--wide strip__panel--hot panel reveal">
+            <span class="strip__year">2024</span>
+            <p class="caption">Power level rising…</p>
+            <h3>Senior Software Engineer</h3>
+            <p>Tech lead for new integrations, code owner, mentor to the engineers who build alongside him, and his team's lead for holiday-peak readiness.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">LEVEL UP!</span>
+          </li>
+          <li class="strip__panel panel reveal">
+            <span class="strip__year">2026</span>
+            <p class="caption">A new power awakens.</p>
+            <h3>GenAI Accelerator</h3>
+            <p>First batch of a Walmart Global Tech × IIT Kharagpur program on agentic AI. Capstone: an LLM résumé builder.</p>
+            <span class="sfx strip__sfx" aria-hidden="true">BEEP BOOP!</span>
+          </li>
+          <li class="strip__panel strip__panel--tbc panel reveal">
+            <p class="display">To be continued…</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-				<div class="service">
-					<h3>Competitive Programming</h3>
-					<p>I enjoy problem solving, Actively participate on various coding platforms like CodeChef, HackerRank, Leetcode & InterviewBit</p>
-				</div>
+    <!-- ===== Powers ===== -->
+    <section class="section section--alt" id="powers">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 2</span>
+          <h2 class="section-title">Powers</h2>
+          <p class="section-sub">Collect all six. Tap or hover a card to flip it.</p>
+        </div>
 
-				<div class="service">
-					<h3>DSA/Physics Tutor</h3>
-					<p>I love to explain the best possible way with interesting examples, I have been felicitated many times for my teaching skills.</p>
-				</div> <!-- / service -->
-			</div> <!-- / services -->
-			<a href="#work" class="btn">My Work</a>
-		</section>
+        <div class="cards">
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: var(--blue)">
+                <span class="card__icon" aria-hidden="true">📨</span>
+                <span class="card__name">Kafka Whisperer</span>
+                <span class="card__quote">“One bad message shall not pass.”</span>
+                <span class="card__stats">
+                  <span class="stat"><span>Throughput</span><i style="--v:94%"></i></span>
+                  <span class="stat"><span>Rebalance calm</span><i style="--v:82%"></i></span>
+                  <span class="stat"><span>Poison resistance</span><i style="--v:99%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                Event-driven systems are home turf. Designs consumers that don't stall when one message goes bad, and that keep up when the downstream gets slow.
+              </span>
+            </span>
+          </button>
 
-		<!--        About Me        -->
-		<section class="about-me" id="about">
-			<h2 class="section__title section__title--about">Who I am</h2>
-			<p class="section__subtitle section__subtitle--about">Back-End Dev</p>
-			<div class="about-me__body">
-				<p>I have worked on both monolithic & micro-service architecture, with an experience of 2.5 Years in Web Development/Android OS, I enjoy to design and build scalable and efficient web applications. My tools: Spring Framework(MVC/BOOT/WEBFLUX/DATA/SECURITY), Redis, MongoDB, PostgreSQL, Kafka, ZooKeeper etc.</p>
-			</div>
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: var(--red)">
+                <span class="card__icon" aria-hidden="true">🧩</span>
+                <span class="card__name">The Integrator</span>
+                <span class="card__quote">“New kind of order? Bring it.”</span>
+                <span class="card__stats">
+                  <span class="stat"><span>System design</span><i style="--v:93%"></i></span>
+                  <span class="stat"><span>Team diplomacy</span><i style="--v:88%"></i></span>
+                  <span class="stat"><span>Backward compat</span><i style="--v:97%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                The person new kinds of orders get brought to. Designs how a huge, busy system absorbs something new — and writes the contracts every partner team builds against.
+              </span>
+            </span>
+          </button>
 
-			<img src="img/ranjeet-about.jpg" alt="Ranjeet against a bus" class="about-me__img">
-		</section>
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: var(--gold)">
+                <span class="card__icon" aria-hidden="true">🛡️</span>
+                <span class="card__name">Peak-Day Guardian</span>
+                <span class="card__quote">“Green dashboards lie. Test anyway.”</span>
+                <span class="card__stats">
+                  <span class="stat"><span>Calm under load</span><i style="--v:95%"></i></span>
+                  <span class="stat"><span>Dashboard craft</span><i style="--v:90%"></i></span>
+                  <span class="stat"><span>Sleep on peak day</span><i style="--v:8%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                Led his team's readiness for the biggest shopping season of the year: stress tests that find the limits before customers do, scaling plans, and a seat on the war-room call.
+              </span>
+            </span>
+          </button>
 
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: var(--green)">
+                <span class="card__icon" aria-hidden="true">⚒️</span>
+                <span class="card__name">Java Smith</span>
+                <span class="card__quote">public static void ship()</span>
+                <span class="card__stats">
+                  <span class="stat"><span>Java 21</span><i style="--v:95%"></i></span>
+                  <span class="stat"><span>Spring Boot</span><i style="--v:92%"></i></span>
+                  <span class="stat"><span>Annotations memorised</span><i style="--v:77%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                Java, Spring Boot, JPA and microservices on Kubernetes, with Prometheus and Grafana watching. Nine years of forging services that stay up.
+              </span>
+            </span>
+          </button>
 
-		<!-- My Work -->
-		<section class="my-work" id="work">
-			<h2 class="section__title section__title--work">My Work</h2>
-			<p class="section__subtitle section__subtitle--work">[Under Construction...] Please eye out my resume for details...</p>
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: #b36bff">
+                <span class="card__icon" aria-hidden="true">🤖</span>
+                <span class="card__name">Agent Wrangler</span>
+                <span class="card__quote">“No sycophancy. Show me the code.”</span>
+                <span class="card__stats">
+                  <span class="stat"><span>Automation</span><i style="--v:97%"></i></span>
+                  <span class="stat"><span>Parallel agents</span><i style="--v:90%"></i></span>
+                  <span class="stat"><span>Sycophancy tolerance</span><i style="--v:0%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                Runs AI agents like a team: parallel research, custom skills for every repeated chore, MCP tooling. Argues with the AI until the logic is backed by code.
+              </span>
+            </span>
+          </button>
 
-			<div class="portfolio">
-				<!--    portfoliio item 01    -->
-				<a href="portfolio-resume.html" target="_blank"  class="portfolio__item">
-					<img src="img/resume.jpeg" alt="" class="portfolio__img">
-				</a>
+          <button class="card" type="button" aria-pressed="false">
+            <span class="card__inner">
+              <span class="card__face card__front" style="--c: #ff7a3d">
+                <span class="card__icon" aria-hidden="true">🧑‍🏫</span>
+                <span class="card__name">Mentor Mode</span>
+                <span class="card__quote">“Let me explain it with an example.”</span>
+                <span class="card__stats">
+                  <span class="stat"><span>Explains with examples</span><i style="--v:96%"></i></span>
+                  <span class="stat"><span>Review rigour</span><i style="--v:92%"></i></span>
+                  <span class="stat"><span>Kind nitpicks</span><i style="--v:85%"></i></span>
+                </span>
+              </span>
+              <span class="card__face card__back">
+                Former DSA &amp; physics tutor. Today he onboards junior engineers, codes alongside them while leading the design, and reviews every change as code owner.
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-<!--				<!--    portfoliio item 02    - ->
-				<a href="#" class="portfolio__item">
-					<img src="img/ranjeet-logo.jpg" alt="" class="portfolio__img">
-				</a>
+    <!-- ===== Missions ===== -->
+    <section class="section" id="missions">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 3</span>
+          <h2 class="section-title">Missions</h2>
+          <p class="section-sub">Every new integration had a villain: an assumption baked deep into the order system. Here's how each one was defeated.</p>
+        </div>
 
-				<!--    portfoliio item 03    - ->
-				<a href="#" class="portfolio__item">
-					<img src="img/ranjeet-logo.jpg" alt="" class="portfolio__img">
-				</a>
+        <div class="missions">
+          <article class="mission panel reveal">
+            <span class="mission__stamp">Case 01</span>
+            <h3>The Pharmacist's Pause</h3>
+            <p class="mission__villain"><span>Villain</span>“An order can ship the moment it's paid.”</p>
+            <p>Pet-pharmacy orders must wait for a pharmacist — who may approve, reject, or let the prescription expire. Built the event-driven integration that holds, releases or auto-cancels orders across 6+ systems, then led the follow-ups: vet-initiated orders, pack-size swaps and state-mandated refill consent.</p>
+            <ul class="mission__tags"><li class="tag">Kafka</li><li class="tag">Event-driven</li><li class="tag">Tech lead</li></ul>
+          </article>
 
-				<!--    portfoliio item 04    - ->
-	    <a href="#" class="portfolio__item">
-	    <img src="img/ranjeet-bout.jpg" alt="" class="portfolio__img">
-	    </a>
+          <article class="mission panel reveal">
+            <span class="mission__stamp">Case 02</span>
+            <h3>Pay Now, Settle Later</h3>
+            <p class="mission__villain"><span>Villain</span>“Payment is settled at checkout.”</p>
+            <p>A service bought online but settled at the store. Instead of rewriting a live payment flow, reused an existing pay-at-pickup path with a temporary pay-later payment — keeping risk away from the flows that already sell.</p>
+            <ul class="mission__tags"><li class="tag">Payments</li><li class="tag">Architecture review</li><li class="tag">Design</li></ul>
+          </article>
 
-	    <!--    portfoliio item 05    - ->
-	     <a href="#" class="portfolio__item">
-	     <img src="img/portfolio-05.jpg" alt="" class="portfolio__img">
-	     </a> -->
-			</div>
-		</section>
+          <article class="mission panel reveal">
+            <span class="mission__stamp">Case 03</span>
+            <h3>The Unreadable Prescription</h3>
+            <p class="mission__villain"><span>Villain</span>“The order system can read everything it carries.”</p>
+            <p>Contact-lens orders carry health data the order system must never see. Prescription details pass through encrypted, and a generic item becomes the exact prescription in place — so customers never get a false “your item was substituted” email.</p>
+            <ul class="mission__tags"><li class="tag">Privacy by design</li><li class="tag">Contracts</li></ul>
+          </article>
 
+          <article class="mission panel reveal">
+            <span class="mission__stamp">Case 04</span>
+            <h3>Appointment Only</h3>
+            <p class="mission__villain"><span>Villain</span>“Orders contain products.”</p>
+            <p>Wireless consultations are just appointments. Reused an existing booking pattern so a brand-new business launched without new contract fields or library changes. The best code is the code you didn't have to write.</p>
+            <ul class="mission__tags"><li class="tag">Reuse</li><li class="tag">Tech lead</li></ul>
+          </article>
 
-		<!-- Footer -->
-		<footer class="footer">
-			<a href="https://mail.google.com/mail/?view=cm&fs=1&to=rk.upadhyay012@gmail.com&su=Hello!" target="_blank"
-			    class="footer__link">rk.upadhyay012@gmail.com</a>
-			<ul class="social-list">
-				<li class="social-list__item">
-					<a class="social-list__link" href="https://www.hackerrank.com/Ranjeet_Kumar_RK" target="_blank">
-						<i class="fab fa-hackerrank"></i>
-					</a>
-				</li>
-				<li class="social-list__item">
-					<a class="social-list__link" href="https://github.com/ranzeet" target="_blank">
-						<i class="fab fa-github"></i>
-					</a>
-				</li>
-				<li class="social-list__item">
-					<a class="social-list__link" href="https://www.linkedin.com/in/ranzeet/" target="_blank">
-						<i class="fab fa-linkedin"></i>
-					</a>
-				</li>
-				<li class="social-list__item">
-					<a class="social-list__link" href="https://www.quora.com/profile/Ranjeet-Upadhyay-7" target="_blank">
-						<i class="fab fa-quora"></i>
-					</a>
-				</li>
-			</ul>
-		</footer>
+          <article class="mission mission--lab panel reveal">
+            <span class="mission__stamp">Case 05</span>
+            <h3>Retry-Forever</h3>
+            <p class="mission__villain"><span>Villain</span>“Just retry it.”</p>
+            <p>One bad message, retried forever, can freeze a whole queue. Designed retry limits that park poison messages for later replay, built it as a framework, and rolled it out across services.</p>
+            <a class="btn btn--small btn--gold" href="#lab">Play it in the Lab →</a>
+          </article>
 
-		<script src="js/index.js"></script>
+          <article class="mission mission--lab panel reveal">
+            <span class="mission__stamp">Case 06</span>
+            <h3>The Green Dashboard</h3>
+            <p class="mission__villain"><span>Villain</span>“Every dashboard is green, so we're fine.”</p>
+            <p>Before the biggest sale of the year, ran the stress-test program that uncovered hidden limits — like a dependency quietly rejecting traffic — long before customers could.</p>
+            <a class="btn btn--small btn--gold" href="#lab">Play it in the Lab →</a>
+          </article>
+        </div>
 
-	</body>
+        <h3 class="subhead">Side Quests</h3>
+        <div class="quests">
+          <article class="quest panel reveal">
+            <span class="quest__icon" aria-hidden="true">💰</span>
+            <h4>The Money Engine</h4>
+            <p>Built a whole finance platform instead of using a spreadsheet. Drop in bank statements; it parses, classifies and charts everything with a rule engine. Python, FastAPI, SQLite, React. Motto: <em>nothing goes missing silently.</em> Data never leaves the machine.</p>
+          </article>
+          <article class="quest panel reveal">
+            <span class="quest__icon" aria-hidden="true">📝</span>
+            <h4>The Résumé Forge</h4>
+            <p>GenAI capstone: a multi-stage LangChain pipeline that drafts, self-critiques and ATS-scores a CV. A local model handles the personal data; a bigger hosted model does the writing.</p>
+          </article>
+          <article class="quest panel reveal">
+            <span class="quest__icon" aria-hidden="true">🖍️</span>
+            <h4>This Comic</h4>
+            <p>Hand-drawn in plain HTML, CSS and JavaScript. No framework, no build step, two playable puzzles and one hidden terminal. Press <kbd>`</kbd>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== The Lab ===== -->
+    <section class="section section--alt" id="lab">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 4</span>
+          <h2 class="section-title">The Lab</h2>
+          <p class="section-sub">Two real backend puzzles, shrunk into toys. Break things. Nobody gets paged.</p>
+        </div>
+
+        <div class="lab">
+          <!-- Poison Pill -->
+          <div class="sim panel" id="sim-poison">
+            <div class="sim__head">
+              <h3>Puzzle 1 · Poison Pill</h3>
+              <p>A consumer processes messages in order. What happens when one of them can never succeed?</p>
+            </div>
+            <div class="pipe">
+              <div class="pipe__node pipe__node--producer">Producer</div>
+              <div class="pipe__lane" id="pp-lane" aria-hidden="true"></div>
+              <div class="pipe__node pipe__node--consumer" id="pp-consumer">Consumer</div>
+            </div>
+            <dl class="sim__stats">
+              <div><dt>Processed</dt><dd id="pp-processed">0</dd></div>
+              <div><dt>Waiting</dt><dd id="pp-lag">0</dd></div>
+              <div><dt>Parked</dt><dd id="pp-parked">0</dd></div>
+              <div><dt>Consumer</dt><dd id="pp-status">healthy</dd></div>
+            </dl>
+            <div class="sim__controls">
+              <button class="btn btn--small" type="button" id="pp-inject">Inject poison ☠</button>
+              <label class="switch">
+                <input type="checkbox" id="pp-guard">
+                <span class="switch__track" aria-hidden="true"></span>
+                <span>Retry limit + parking lot</span>
+              </label>
+              <button class="btn btn--small btn--ghost" type="button" id="pp-reset">Reset</button>
+            </div>
+            <p class="sim__log" id="pp-log" aria-live="polite"></p>
+          </div>
+
+          <!-- Peak Day -->
+          <div class="sim panel" id="sim-peak">
+            <div class="sim__head">
+              <h3>Puzzle 2 · Peak Day</h3>
+              <p>Crank traffic to 10× and get every order through. Trust nothing — not even green dashboards.</p>
+            </div>
+            <div class="peak">
+              <label class="peak__slider">
+                <span>Traffic <output id="pd-traffic-out">1×</output></span>
+                <input type="range" id="pd-traffic" min="1" max="10" step="1" value="1">
+              </label>
+              <div class="peak__success">Orders succeeding <output id="pd-success">100%</output></div>
+            </div>
+            <ul class="bars">
+              <li class="bar" data-svc="gateway"><span class="bar__name">API gateway</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__label"></span></li>
+              <li class="bar" data-svc="orders"><span class="bar__name">Order service</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__label"></span></li>
+              <li class="bar" data-svc="fraud"><span class="bar__name">Fraud check <span class="bar__secret">🔒 rate-limited!</span></span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__label"></span></li>
+            </ul>
+            <div class="sim__controls">
+              <button class="btn btn--small" type="button" id="pd-scale">Scale order pods</button>
+              <button class="btn btn--small btn--gold" type="button" id="pd-investigate">Investigate 🔍</button>
+              <button class="btn btn--small" type="button" id="pd-raise">Raise the limit</button>
+              <button class="btn btn--small btn--ghost" type="button" id="pd-reset">Reset</button>
+            </div>
+            <p class="sim__log" id="pd-log" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Secret identity ===== -->
+    <section class="section" id="secret">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 5</span>
+          <h2 class="section-title">Secret Identity</h2>
+          <p class="section-sub">What happens when the laptop closes. (Spoiler: it rarely closes.)</p>
+        </div>
+
+        <div class="secret">
+          <figure class="secret__photo panel reveal">
+            <img src="assets/img/secret-identity.jpg" alt="Ranjeet, unmasked, in a black t-shirt" width="675" height="900" loading="lazy">
+            <figcaption class="caption">The man behind the mask. Civilian clothes, same debugging face.</figcaption>
+          </figure>
+
+          <ul class="facts">
+            <li class="fact panel reveal">
+              <button class="mug" type="button" id="mug" aria-label="Refill Ranjeet's coffee">☕</button>
+              <div>
+                <h4>Coffee Nerd</h4>
+                <p>Tracks his beans and brewing gear like a production system. Tap the mug — <span id="mug-count">0</span> refills so far.</p>
+              </div>
+            </li>
+            <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🌙</span><div><h4>Night Owl</h4><p>Peak focus: 8 PM – 2 AM. Bugs fear the dark.</p></div></li>
+            <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🧑‍🏫</span><div><h4>The Tutor</h4><p>Taught DSA and physics with oddly specific examples — and got felicitated for it, more than once.</p></div></li>
+            <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🏆</span><div><h4>Competitive Coder</h4><p>Gold badges on HackerRank and a national coding finalist — top 25 out of 3,850+.</p></div></li>
+            <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🚆</span><div><h4>Ships From Anywhere</h4><p>Once pushed dashboard fixes from a moving train on one bar of signal.</p></div></li>
+            <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🛠️</span><div><h4>Toil Hunter</h4><p>Does a chore twice, automates it the third time. Even wrote a handover letter to his next laptop's AI: <em>“never assume a step is done — verify.”</em></p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section assemble" id="assemble">
+      <div class="wrap assemble__inner">
+        <span class="sfx assemble__sfx" aria-hidden="true">ASSEMBLE!</span>
+        <h2 class="section-title">Got a gnarly problem?</h2>
+        <p class="section-sub">A tricky integration, a queue that won't behave, or just a good coffee-bean recommendation — the signal is on.</p>
+        <div class="assemble__links">
+          <a class="btn" href="mailto:rk.upadhyay012@gmail.com?subject=Hey%20Ranjeet">✉ Email me</a>
+          <a class="btn btn--gold" href="https://www.linkedin.com/in/ranzeet/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn--ghost" href="https://github.com/ranzeet" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Drawn with HTML, CSS &amp; too much coffee · Press <kbd>`</kbd> for the terminal · © <span id="year">2026</span> Ranjeet Upadhyay</p>
+    <p class="site-footer__fine">A fan-made comic style. Not affiliated with any comic publisher.</p>
+  </footer>
+
+  <!-- ===== Terminal easter egg ===== -->
+  <dialog class="term" id="terminal" aria-label="Terminal">
+    <div class="term__bar">
+      <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ranjeet@ranzeet: ~</span>
+      <button class="term__close" type="button" aria-label="Close terminal">✕</button>
+    </div>
+    <div class="term__out" role="log" aria-live="polite"></div>
+    <form class="term__form" autocomplete="off">
+      <label for="term-input" class="term__prompt">ranjeet@ranzeet:~$</label>
+      <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off">
+    </form>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/lab.js" defer></script>
+  <script src="assets/js/terminal.js" defer></script>
+</body>
 </html>
