@@ -112,7 +112,8 @@
   position: absolute; z-index: 2;
   font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .06em;
   padding: .2rem .6rem; border: 3px solid #000; box-shadow: 3px 3px 0 #000;
-  animation: bob 4s ease-in-out infinite;
+  /* Bob a few times to draw the eye, then rest: constant motion competes with reading. */
+  animation: bob 4s ease-in-out 3;
 }
 .sticker--1 { top: 8%; left: 6%; background: var(--red); color: #fff; transform: rotate(-10deg); }
 .sticker--2 { top: 20%; right: 5%; background: var(--blue); color: #000; transform: rotate(8deg); animation-delay: -1.3s; }
@@ -252,6 +253,24 @@
   display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--red); margin-bottom: .1rem;
 }
+.mission__win { font-weight: 600; font-size: 1.02rem; padding: 0 .8rem; border-left: 6px solid var(--gold); }
+.mission__win span {
+  display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .1rem;
+}
+[data-theme="light"] .mission__win span { color: #8a5a00; } /* gold is unreadable on newsprint */
+/* Case file: full story collapsed by default so skimmers get villain → win, readers can open it. */
+.mission__more { margin: 0 0 1rem; }
+.mission__more summary {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; list-style: none;
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); border-bottom: 2px dashed currentColor; padding-bottom: .1rem;
+}
+.mission__more summary::-webkit-details-marker { display: none; }
+.mission__more summary::before { content: "+"; font-weight: 700; color: var(--red); transition: transform .2s ease; }
+.mission__more[open] summary::before { transform: rotate(45deg); }
+.mission__more summary:hover, .mission__more summary:focus-visible { color: var(--text); }
+.mission__more p { margin: .7rem 0 0; }
 .mission__tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .mission--lab { background: linear-gradient(160deg, var(--panel), color-mix(in srgb, var(--gold) 10%, var(--panel))); }
 
@@ -280,6 +299,7 @@
   background: #fff; padding: 6px 6px 20px; border: 3px solid #000; box-shadow: 3px 3px 0 #000;
   transform: rotate(2deg);
 }
+.fact__polaroid--tilt-left { transform: rotate(-2deg); }
 .mug {
   background: var(--gold); border: 3px solid #000; border-radius: 50%; width: 3.3rem; height: 3.3rem;
   display: grid; place-items: center; box-shadow: 3px 3px 0 #000; font-size: 1.6rem;
@@ -293,46 +313,18 @@
 .garage__sub { margin: -.8rem 0 1.5rem; }
 .garage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .ride { overflow: hidden; display: flex; flex-direction: column; }
-.ride__art, .ride__img {
-  width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+.ride__media { position: relative; }
+.ride__img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
   border-bottom: 3px solid var(--line);
 }
-.ride__art {
-  position: relative; display: grid; place-items: center; overflow: hidden;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 197, 61, .22) 46px 50px),
-    radial-gradient(circle at 50% 55%, #2a2a2a, #0b0b0b 70%);
+.ride__badge {
+  position: absolute; left: .8rem; top: .8rem;
+  font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1; letter-spacing: .04em;
+  padding: .15rem .55rem; background: var(--gold); color: #000;
+  border: 3px solid #000; box-shadow: 3px 3px 0 #000; transform: rotate(-6deg);
 }
-.ride__art::after {
-  content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, .07) 1.4px, transparent 1.5px); background-size: 9px 9px;
-}
-/* Drawn bike art: mountain range + engine size, no borrowed imagery. */
-.ride__peaks {
-  position: absolute; inset: auto 0 0 0; height: 58%; z-index: 1;
-  background: linear-gradient(#3a3a44, #15151b);
-  clip-path: polygon(0 100%, 0 62%, 14% 30%, 24% 52%, 38% 8%, 52% 46%, 63% 26%, 78% 58%, 90% 22%, 100% 48%, 100% 100%);
-}
-.ride__peaks::before { /* snow caps */
-  content: ""; position: absolute; inset: 0; background: #e9e6dc;
-  clip-path: polygon(33% 18%, 38% 8%, 43% 20%, 40.5% 17%, 38% 22%, 35.5% 17%, 86% 30%, 90% 22%, 94% 32%, 92% 29%, 90% 34%, 88% 29%);
-}
-.ride__peaks--back {
-  height: 72%; z-index: 0; opacity: .55;
-  background: linear-gradient(#2a2a33, #111);
-  clip-path: polygon(0 100%, 0 40%, 20% 12%, 33% 38%, 47% 0, 60% 30%, 72% 10%, 86% 36%, 100% 14%, 100% 100%);
-}
-.ride__peaks--back::before { display: none; }
-.ride__cc {
-  position: relative; z-index: 2;
-  font-family: var(--font-display); font-size: clamp(5.5rem, 13vw, 9rem); line-height: 1; letter-spacing: .04em;
-  color: var(--gold); -webkit-text-stroke: 3px #000; paint-order: stroke fill;
-  text-shadow: 6px 6px 0 #000, 10px 10px 0 var(--red);
-  transform: rotate(-4deg) translateY(-6%);
-  animation: rev 2.4s ease-in-out infinite;
-}
-@keyframes rev { 0%, 100% { translate: 0 0; } 45% { translate: -3px 1px; } 50% { translate: 3px -1px; } 55% { translate: -2px 0; } }
-.ride__sfx { position: absolute; z-index: 1; right: 1rem; top: .8rem; font-size: clamp(1.8rem, 4vw, 2.6rem); transform: rotate(8deg); }
+.ride__sfx { position: absolute; right: 1rem; top: .8rem; font-size: clamp(1.8rem, 4vw, 2.6rem); transform: rotate(8deg); }
 .ride__body { padding: 1.2rem 1.3rem 1.4rem; }
 .ride__type { display: block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ride h4 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: .04em; margin: .3rem 0 0; }
@@ -344,6 +336,23 @@
 .ride--car .ride__trim { background: #1e88e5; color: #fff; }
 .ride p { margin: 0; font-size: .95rem; }
 
+/* Ride log: tilted polaroids */
+.ride-log { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2rem); padding: .5rem .5rem 1rem; }
+.polaroid {
+  margin: 0; background: #fff; color: #111; padding: .7rem .7rem 1rem;
+  border: 3px solid #000; box-shadow: 6px 6px 0 #000;
+  transition: transform .25s ease;
+}
+.polaroid:nth-child(1) { transform: rotate(-3deg); }
+.polaroid:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+.polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+.polaroid.reveal:not(.is-in) { transform: translateY(28px); }
+.polaroid:hover { transform: rotate(0) scale(1.03); z-index: 2; }
+.polaroid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 2px solid #000; }
+.polaroid figcaption { display: flex; flex-direction: column; align-items: center; margin-top: .6rem; text-align: center; }
+.polaroid strong { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; letter-spacing: .04em; line-height: 1.1; }
+.polaroid span { font-family: var(--font-mono); font-size: .72rem; color: #555; }
+
 /* ---------- Assemble ---------- */
 .assemble {
   text-align: center; overflow: hidden;
@@ -352,7 +361,7 @@
     var(--bg);
 }
 .assemble__inner { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
-.assemble__sfx { font-size: clamp(3rem, 10vw, 7rem); transform: rotate(-5deg); animation: bob 3s ease-in-out infinite; }
+.assemble__sfx { font-size: clamp(3rem, 10vw, 7rem); transform: rotate(-5deg); animation: bob 3s ease-in-out 3; }
 .assemble .section-sub { margin-bottom: .6rem; }
 .assemble__links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 .site-footer__fine { font-size: .75rem; opacity: .7; margin: .3rem 0 0; }
@@ -376,4 +385,11 @@
   .cards { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
   .card { min-height: 320px; }
   .missions, .quests, .facts, .garage { grid-template-columns: 1fr; }
+  .mission h3 { padding-right: 4.6rem; } /* keep clear of the rotated CASE stamp */
+  .ride-log {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: .8rem .5rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .polaroid { scroll-snap-align: center; }
 }

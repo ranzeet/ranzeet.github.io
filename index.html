@@ -300,7 +300,8 @@
             <span class="mission__stamp">Case 01</span>
             <h3>The Pharmacist's Pause</h3>
             <p class="mission__villain"><span>Villain</span>“An order can ship the moment it's paid.”</p>
-            <p>Pet-pharmacy orders must wait for a pharmacist — who may approve, reject, or let the prescription expire. Built the event-driven integration that holds, releases or auto-cancels orders across 6+ systems, then led the follow-ups: vet-initiated orders, pack-size swaps and state-mandated refill consent.</p>
+            <p class="mission__win"><span>Win</span>Orders now hold, release or auto-cancel on the pharmacist's call — across 6+ systems.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>Pet-pharmacy orders must wait for a pharmacist — who may approve, reject, or let the prescription expire. Built the event-driven integration that holds, releases or auto-cancels orders across 6+ systems, then led the follow-ups: vet-initiated orders, pack-size swaps and state-mandated refill consent.</p></details>
             <ul class="mission__tags"><li class="tag">Kafka</li><li class="tag">Event-driven</li><li class="tag">Tech lead</li></ul>
           </article>
 
@@ -308,7 +309,8 @@
             <span class="mission__stamp">Case 02</span>
             <h3>Pay Now, Settle Later</h3>
             <p class="mission__villain"><span>Villain</span>“Payment is settled at checkout.”</p>
-            <p>A service bought online but settled at the store. Instead of rewriting a live payment flow, reused an existing pay-at-pickup path with a temporary pay-later payment — keeping risk away from the flows that already sell.</p>
+            <p class="mission__win"><span>Win</span>Reused pay-at-pickup with a temporary pay-later payment. No live payment flow rewritten.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>A service bought online but settled at the store. Instead of rewriting a live payment flow, reused an existing pay-at-pickup path with a temporary pay-later payment — keeping risk away from the flows that already sell.</p></details>
             <ul class="mission__tags"><li class="tag">Payments</li><li class="tag">Architecture review</li><li class="tag">Design</li></ul>
           </article>
 
@@ -316,7 +318,8 @@
             <span class="mission__stamp">Case 03</span>
             <h3>The Unreadable Prescription</h3>
             <p class="mission__villain"><span>Villain</span>“The order system can read everything it carries.”</p>
-            <p>Contact-lens orders carry health data the order system must never see. Prescription details pass through encrypted, and a generic item becomes the exact prescription in place — so customers never get a false “your item was substituted” email.</p>
+            <p class="mission__win"><span>Win</span>Prescription details pass through encrypted. The order system never sees them.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>Contact-lens orders carry health data the order system must never see. Prescription details pass through encrypted, and a generic item becomes the exact prescription in place — so customers never get a false “your item was substituted” email.</p></details>
             <ul class="mission__tags"><li class="tag">Privacy by design</li><li class="tag">Contracts</li></ul>
           </article>
 
@@ -324,7 +327,8 @@
             <span class="mission__stamp">Case 04</span>
             <h3>Appointment Only</h3>
             <p class="mission__villain"><span>Villain</span>“Orders contain products.”</p>
-            <p>Wireless consultations are just appointments. Reused an existing booking pattern so a brand-new business launched without new contract fields or library changes. The best code is the code you didn't have to write.</p>
+            <p class="mission__win"><span>Win</span>A brand-new business launched with no new contract fields or library changes.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>Wireless consultations are just appointments. Reused an existing booking pattern so a brand-new business launched without new contract fields or library changes. The best code is the code you didn't have to write.</p></details>
             <ul class="mission__tags"><li class="tag">Reuse</li><li class="tag">Tech lead</li></ul>
           </article>
 
@@ -332,7 +336,8 @@
             <span class="mission__stamp">Case 05</span>
             <h3>Retry-Forever</h3>
             <p class="mission__villain"><span>Villain</span>“Just retry it.”</p>
-            <p>One bad message, retried forever, can freeze a whole queue. Designed retry limits that park poison messages for later replay, built it as a framework, and rolled it out across services.</p>
+            <p class="mission__win"><span>Win</span>Retry limits park poison messages for replay — built as a framework, rolled out across services.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>One bad message, retried forever, can freeze a whole queue. Designed retry limits that park poison messages for later replay, built it as a framework, and rolled it out across services.</p></details>
             <a class="btn btn--small btn--gold" href="#lab">Play it in the Lab →</a>
           </article>
 
@@ -340,7 +345,8 @@
             <span class="mission__stamp">Case 06</span>
             <h3>The Green Dashboard</h3>
             <p class="mission__villain"><span>Villain</span>“Every dashboard is green, so we're fine.”</p>
-            <p>Before the biggest sale of the year, ran the stress-test program that uncovered hidden limits — like a dependency quietly rejecting traffic — long before customers could.</p>
+            <p class="mission__win"><span>Win</span>Stress tests found hidden limits long before customers could.</p>
+            <details class="mission__more"><summary>Read case file</summary><p>Before the biggest sale of the year, ran the stress-test program that uncovered hidden limits — like a dependency quietly rejecting traffic — long before customers could.</p></details>
             <a class="btn btn--small btn--gold" href="#lab">Play it in the Lab →</a>
           </article>
         </div>
@@ -456,6 +462,7 @@
               <div>
                 <h4>Coffee Nerd</h4>
                 <p>Tracks his beans and brewing gear like a production system. Tap the mug — <span id="mug-count">0</span> refills so far.</p>
+                <img class="fact__polaroid fact__polaroid--tilt-left" src="assets/img/coffee-scale.jpg" alt="Whole coffee beans in a white dosing cup, weighed on a digital coffee scale" width="640" height="640" loading="lazy">
               </div>
             </li>
             <li class="fact panel reveal"><span class="fact__icon" aria-hidden="true">🌙</span><div><h4>Night Owl</h4><p>Peak focus: 8 PM – 2 AM, one desk lamp and a latte. Bugs fear the dark.</p><img class="fact__polaroid" src="assets/img/night-desk.jpg" alt="Night-time desk: a lamp, a plant, a latte and a Spider-Man sketch" width="640" height="640" loading="lazy"></div></li>
@@ -470,11 +477,10 @@
         <p class="section-sub garage__sub">Two rides. He loves both equally — don't make him choose.</p>
         <div class="garage">
           <article class="ride ride--bike panel reveal">
-            <div class="ride__art" aria-hidden="true">
-              <span class="ride__peaks ride__peaks--back"></span>
-              <span class="ride__peaks"></span>
-              <span class="ride__cc">450</span>
-              <span class="sfx ride__sfx">VROOM!</span>
+            <div class="ride__media">
+              <img class="ride__img" src="assets/img/garage-himalayan.jpg" alt="Ranjeet in an adventure helmet on his Mana Black Himalayan 450 by a lake at dusk" width="960" height="640" loading="lazy">
+              <span class="ride__badge" aria-hidden="true">450</span>
+              <span class="sfx ride__sfx" aria-hidden="true">VROOM!</span>
             </div>
             <div class="ride__body">
               <span class="ride__type">Two wheels · Adventure</span>
@@ -484,7 +490,7 @@
             </div>
           </article>
           <article class="ride ride--car panel reveal">
-            <img class="ride__img" src="assets/img/garage-altroz.jpg" alt="Ranjeet sitting in the open driver's door of his blue Tata Altroz" width="960" height="600" loading="lazy">
+            <img class="ride__img" src="assets/img/garage-altroz.jpg" alt="Ranjeet sitting in the open driver's door of his blue Tata Altroz" width="960" height="640" loading="lazy">
             <div class="ride__body">
               <span class="ride__type">Four wheels · Road trips</span>
               <h4>Tata Altroz XZ</h4>
@@ -492,6 +498,23 @@
               <p>The road-trip machine — hill-station drives included, sandals optional.</p>
             </div>
           </article>
+        </div>
+
+        <h3 class="subhead">Ride Log</h3>
+        <p class="section-sub garage__sub">Other Royal Enfields, other roads — from the mountains to the coast.</p>
+        <div class="ride-log">
+          <figure class="polaroid reveal">
+            <img src="assets/img/ride-manali.jpg" alt="Ranjeet on a black Royal Enfield Bullet 500 on a street in Manali" width="600" height="800" loading="lazy">
+            <figcaption><strong>Manali</strong><span>Bullet 500 · May 2024</span></figcaption>
+          </figure>
+          <figure class="polaroid reveal">
+            <img src="assets/img/ride-ladakh.jpg" alt="Ranjeet in riding gear on a Royal Enfield Himalayan below the giant Maitreya Buddha statue in Nubra Valley" width="600" height="800" loading="lazy">
+            <figcaption><strong>Nubra Valley, Ladakh</strong><span>Himalayan · Jun 2024</span></figcaption>
+          </figure>
+          <figure class="polaroid reveal">
+            <img src="assets/img/ride-murudeshwar.jpg" alt="Ranjeet on a Royal Enfield Classic 350 in front of the Murudeshwar temple tower" width="600" height="800" loading="lazy">
+            <figcaption><strong>Murudeshwar</strong><span>Classic 350 · Oct 2024</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>

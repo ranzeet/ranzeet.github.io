@@ -41,6 +41,8 @@
       "VEHICLE                       TRIM           WHEELS  STATUS",
       "Royal Enfield Himalayan 450   Mana Black     2       ready to ride 🏍️",
       "Tata Altroz XZ                Electric Blue  4       ready to roll 🚗",
+      "",
+      "Also ridden: Bullet 500 (Manali) · Himalayan (Ladakh) · Classic 350 (Murudeshwar)",
       "Favourite? Both. Next question.",
     ],
     "ls garage": () => COMMANDS.garage(),
