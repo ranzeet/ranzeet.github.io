@@ -29,7 +29,8 @@
       return t;
     });
     const palette = ["#1a1a1a", "#ec1d24", "#111", "#2a2a2a", "#7a0c10", "#ffc53d"];
-    const images = ["assets/img/hero-comic.jpg", "assets/img/secret-identity.jpg"];
+    // hero-comic.jpg is the 2020 cartoon: kept as a "back issue" flash in the intro.
+    const images = ["assets/img/hero-portrait.jpg", "assets/img/hero-comic.jpg", "assets/img/secret-identity.jpg"];
 
     const flip = () => tiles.forEach((t) => {
       const useImg = Math.random() < 0.18;
